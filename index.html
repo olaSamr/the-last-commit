@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Last Commit - A Pixel Art RPG</title>
+    <style>
+        /* dark background so the game canvas pops */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0d1117;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: monospace;
+            overflow: hidden;
+        }
+        #game-container {
+            /* phaser will inject the canvas here */
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+        canvas {
+            image-rendering: pixelated !important;
+            image-rendering: crisp-edges !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container"></div>
+
+    <!-- phaser 3 from CDN - no npm, no bundler, just vibes -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+
+    <!-- game data - loaded first since scenes reference these -->
+    <script src="js/data/items.js"></script>
+    <script src="js/data/enemies.js"></script>
+    <script src="js/data/npcs.js"></script>
+    <script src="js/data/quests.js"></script>
+    <script src="js/data/maps.js"></script>
+
+    <!-- game systems -->
+    <script src="js/systems/audio.js"></script>
+    <script src="js/systems/save.js"></script>
+    <script src="js/systems/inventory.js"></script>
+    <script src="js/systems/dialogue.js"></script>
+    <script src="js/systems/combat.js"></script>
+
+    <!-- sprite generation -->
+    <script src="js/sprites.js"></script>
+
+    <!-- scenes in load order -->
+    <script src="js/scenes/BootScene.js"></script>
+    <script src="js/scenes/MenuScene.js"></script>
+    <script src="js/scenes/RepositoryScene.js"></script>
+    <script src="js/scenes/ForestScene.js"></script>
+    <script src="js/scenes/DungeonScene.js"></script>
+    <script src="js/scenes/BattleScene.js"></script>
+    <script src="js/scenes/DialogueScene.js"></script>
+    <script src="js/scenes/InventoryScene.js"></script>
+    <script src="js/scenes/GameOverScene.js"></script>
+    <script src="js/scenes/VictoryScene.js"></script>
+
+    <!-- main entry point -->
+    <script src="js/main.js"></script>
+</body>
+</html>
